@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Console de Controle de Frota Logística</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Console de Operações Logísticas</h1>
+    <p>Monitoramento em Tempo Real — Frota & Entregas</p>
+  </header>
+  <main class="container">
+    <section class="modulo">
+      <h2>1. Controle de Veículos</h2>
+      <form id="form-veiculo" class="formulario">
+        <input type="text" id="placa" placeholder="Placa (ex: ABC-1234)" required>
+        <input type="text" id="modelo" placeholder="Modelo (ex: Volvo FH 540)" required>
+        <input type="text" id="motorista" placeholder="Nome do Motorista" required>
+        <select id="status" required>
+          <option value="Disponível">Disponível</option>
+          <option value="Em Trânsito">Em Trânsito</option>
+          <option value="Manutenção">Manutenção</option>
+        </select>
+        <button type="submit">Cadastrar Veículo</button>
+      </form>
+      <div id="lista-veiculos" class="grid-cards"></div>
+    </section>
+    <section class="modulo">
+      <h2>2. Monitoramento de Entregas</h2>
+      <form id="form-entrega" class="formulario">
+        <select id="veiculoId" required>
+          <option value="">Selecione o Veículo...</option>
+        </select>
+        <input type="text" id="destino" placeholder="Destino (Cidade/UF)" required>
+        <input type="number" id="valor_carga" placeholder="Valor da Carga (R$)" step="0.01" required>
+        <input type="date" id="prazo" required>
+        <button type="submit">Registrar Entrega</button>
+      </form>
+      <div id="lista-entregas" class="grid-cards"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
