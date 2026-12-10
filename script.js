@@ -1,9 +1,24 @@
-let veiculos = [
+const VEICULOS_INICIAIS = [
   { id: 1, placa: "BRA-2E19", modelo: "Mercedes Accelo", motorista: "Carlos Silva", status: "Disponível" },
   { id: 2, placa: "XYZ-9876", modelo: "Scania R450", motorista: "Ana Souza", status: "Manutenção" }
 ];
+
+const ENTREGAS_INICIAIS = [
+  { id: 101, veiculoId: 1, destino: "Brasília/DF", valor_carga: 18500.00, prazo: "2026-12-15" }
+];
+
+// Carrega do localStorage ou usa os dados iniciais
+let veiculos = JSON.parse(localStorage.getItem("frota_veiculos")) || VEICULOS_INICIAIS;
+let entregas = JSON.parse(localStorage.getItem("frota_entregas")) || ENTREGAS_INICIAIS;
+
+function salvarDados() {
+  localStorage.setItem("frota_veiculos", JSON.stringify(veiculos));
+  localStorage.setItem("frota_entregas", JSON.stringify(entregas));
+}
+
 const formVeiculo = document.getElementById("form-veiculo");
 const listaVeiculos = document.getElementById("lista-veiculos");
+
 function renderizarVeiculos() {
   listaVeiculos.innerHTML = "";
   veiculos.forEach((v) => {
@@ -23,6 +38,7 @@ function renderizarVeiculos() {
     atualizarSelectVeiculos();
   }
 }
+
 formVeiculo.addEventListener("submit", (e) => {
   e.preventDefault();
   const novoVeiculo = {
@@ -33,15 +49,15 @@ formVeiculo.addEventListener("submit", (e) => {
     status: document.getElementById("status").value
   };
   veiculos.push(novoVeiculo);
+  salvarDados();
   formVeiculo.reset();
   renderizarVeiculos();
 });
-let entregas = [
-  { id: 101, veiculoId: 1, destino: "Brasília/DF", valor_carga: 18500.00, prazo: "2026-12-15" }
-];
+
 const formEntrega = document.getElementById("form-entrega");
 const listaEntregas = document.getElementById("lista-entregas");
 const selectVeiculo = document.getElementById("veiculoId");
+
 function atualizarSelectVeiculos() {
   selectVeiculo.innerHTML = '<option value="">Selecione o Veículo...</option>';
   veiculos.forEach((v) => {
@@ -51,6 +67,7 @@ function atualizarSelectVeiculos() {
     selectVeiculo.appendChild(option);
   });
 }
+
 function renderizarEntregas() {
   listaEntregas.innerHTML = "";
   entregas.forEach((ent) => {
@@ -72,6 +89,7 @@ function renderizarEntregas() {
     listaEntregas.appendChild(card);
   });
 }
+
 formEntrega.addEventListener("submit", (e) => {
   e.preventDefault();
   const novaEntrega = {
@@ -82,8 +100,10 @@ formEntrega.addEventListener("submit", (e) => {
     prazo: document.getElementById("prazo").value
   };
   entregas.push(novaEntrega);
+  salvarDados();
   formEntrega.reset();
   renderizarEntregas();
 });
+
 renderizarVeiculos();
 renderizarEntregas();
